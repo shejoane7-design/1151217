@@ -208,96 +208,117 @@
     .card-cat {
       position: absolute;
       z-index: 2;
-      width: 248px;
-      height: 310px;
-      left: 27px;
-      bottom: -22px;
+      width: 252px;
+      height: 190px;
+      left: 25px;
+      bottom: 62px;
       border: 4px solid var(--ink);
-      border-radius: 48% 48% 34% 34%;
-      background: var(--blue);
-      box-shadow: inset -18px -20px 0 rgba(77,126,161,.12);
+      border-radius: 49% 51% 34% 38%;
+      background: #63bfe8;
+      box-shadow:
+        inset 18px -16px 0 rgba(31,139,190,.12),
+        inset -12px 14px 0 rgba(255,255,255,.12);
+      transform: rotate(-2deg);
     }
 
     .ear {
       position: absolute;
       z-index: -1;
-      width: 86px;
-      height: 95px;
-      top: -40px;
+      width: 104px;
+      height: 88px;
+      top: -55px;
       border: 4px solid var(--ink);
-      background: var(--blue);
+      background: #63bfe8;
+      clip-path: polygon(50% 0, 100% 100%, 0 100%);
     }
 
-    .ear.left { left: 5px; border-radius: 70% 20% 45% 30%; transform: rotate(-18deg); }
-    .ear.right { right: 5px; border-radius: 20% 70% 30% 45%; transform: rotate(18deg); }
+    .ear.left { left: 12px; transform: rotate(-29deg); }
+    .ear.right {
+      right: 8px;
+      top: -40px;
+      transform: rotate(24deg) scale(.78);
+    }
 
     .face {
       position: absolute;
-      inset: 86px 22px 24px;
+      inset: 0;
     }
 
     .eye {
       position: absolute;
-      width: 13px;
-      height: 18px;
-      top: 42px;
+      width: 23px;
+      height: 28px;
+      top: 51px;
       border-radius: 50%;
       background: var(--ink);
     }
 
-    .eye.left { left: 58px; }
-    .eye.right { right: 58px; }
+    .eye.left { left: 38px; }
+    .eye.right { right: 42px; }
 
     .mouth {
       position: absolute;
-      width: 38px;
-      height: 24px;
-      left: 50%;
-      top: 70px;
-      transform: translateX(-50%);
+      width: 54px;
+      height: 48px;
+      left: 86px;
+      top: 76px;
+      transform: rotate(4deg);
       border: 4px solid var(--ink);
-      border-top: 0;
-      border-radius: 0 0 30px 30px;
-      background: var(--pink);
+      border-radius: 20% 20% 48% 48%;
+      background: #ef5471;
+      box-shadow: inset 0 8px 0 #ff9aae;
     }
 
     .cheek {
       position: absolute;
       width: 34px;
-      height: 12px;
-      top: 78px;
+      height: 24px;
+      top: 96px;
+      border: 4px solid var(--ink);
       border-radius: 50%;
-      background: rgba(243,157,177,.75);
+      background: #63bfe8;
     }
 
-    .cheek.left { left: 20px; }
-    .cheek.right { right: 20px; }
+    .cheek::after {
+      content: "";
+      position: absolute;
+      width: 11px;
+      height: 11px;
+      right: 3px;
+      bottom: 3px;
+      border-radius: 50%;
+      background: rgba(255,255,255,.95);
+    }
+
+    .cheek.left { left: 18px; }
+    .cheek.right { right: 17px; }
 
     .tail {
       position: absolute;
       z-index: -2;
-      width: 120px;
-      height: 150px;
-      right: -78px;
-      bottom: 20px;
-      border: 22px solid var(--blue);
+      width: 58px;
+      height: 38px;
+      right: -43px;
+      bottom: 36px;
+      border: 4px solid var(--ink);
       border-left: 0;
-      border-bottom: 0;
-      border-radius: 0 90% 0 0;
+      border-radius: 0 70% 70% 0;
+      background: #63bfe8;
+      transform: rotate(10deg);
     }
 
     .paw {
       position: absolute;
-      width: 62px;
-      height: 54px;
-      bottom: -8px;
+      width: 58px;
+      height: 44px;
+      bottom: -24px;
       border: 4px solid var(--ink);
       border-radius: 50%;
-      background: var(--blue);
+      background: #63bfe8;
     }
 
-    .paw.left { left: 42px; transform: rotate(8deg); }
-    .paw.right { right: 42px; transform: rotate(-8deg); }
+    .paw.left { left: 36px; transform: rotate(8deg); }
+    .paw.right { right: 36px; transform: rotate(-8deg); }
 
     .float-chip {
       position: absolute;
@@ -378,7 +399,7 @@
     @media (max-width: 480px) {
       .stage { height: 430px; }
       .card { width: 278px; height: 350px; top: 45px; }
-      .card-cat { width: 224px; height: 280px; left: 23px; }
+      .card-cat { width: 224px; height: 172px; left: 23px; bottom: 52px; }
       .orbit { width: 320px; height: 320px; }
       h1 { font-size: 54px; }
     }

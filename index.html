@@ -3,404 +3,166 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>聖誕快樂</title>
+  <title>聖誕 3D 卡片</title>
   <style>
-    :root {
-      --red: #c83d46;
-      --green: #315f4d;
-      --gold: #f2c76f;
-      --cream: #fffaf1;
-      --ink: #253731;
-      --snow: #edf6f3;
-    }
-
     * { box-sizing: border-box; }
 
     body {
       margin: 0;
       min-height: 100vh;
-      overflow-x: hidden;
-      font-family: "Noto Sans TC", "Microsoft JhengHei", sans-serif;
-      color: var(--ink);
+      display: grid;
+      place-items: center;
+      overflow: hidden;
       background:
-        radial-gradient(circle at 15% 20%, rgba(255,255,255,.9) 0 4px, transparent 5px),
-        radial-gradient(circle at 82% 14%, rgba(255,255,255,.7) 0 3px, transparent 4px),
-        linear-gradient(145deg, #eaf4ef 0%, #dcebe5 55%, #c9ddd5 100%);
-      background-size: 56px 56px, 38px 38px, cover;
-    }
-
-    .shell {
-      width: min(1120px, calc(100% - 40px));
-      margin: auto;
-      padding: 28px 0 56px;
-    }
-
-    nav {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-    }
-
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      font-weight: 900;
-      letter-spacing: 1px;
-    }
-
-    .brand-mark {
-      width: 46px;
-      height: 46px;
-      display: grid;
-      place-items: center;
-      border: 3px solid var(--ink);
-      border-radius: 50%;
-      background: var(--cream);
-      box-shadow: 4px 5px 0 rgba(37,55,49,.12);
-      font-size: 23px;
-    }
-
-    .nav-links {
-      display: flex;
-      gap: 8px;
-    }
-
-    .nav-links a {
-      color: var(--ink);
-      text-decoration: none;
-      font-size: 14px;
-      font-weight: 800;
-      padding: 10px 14px;
-      border-radius: 999px;
-    }
-
-    .nav-links a.active {
-      background: rgba(255,255,255,.78);
-      box-shadow: 0 6px 18px rgba(49,95,77,.10);
-    }
-
-    .hero {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      align-items: center;
-      min-height: 520px;
-    }
-
-    .eyebrow {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      margin-bottom: 16px;
-      color: var(--green);
-      font-size: 13px;
-      font-weight: 900;
-      letter-spacing: 2px;
-    }
-
-    .eyebrow::before {
-      content: "";
-      width: 30px;
-      height: 3px;
-      border-radius: 99px;
-      background: var(--red);
-    }
-
-    h1 {
-      margin: 0 0 18px;
-      max-width: 600px;
-      font-size: clamp(58px, 7vw, 94px);
-      line-height: .92;
-      letter-spacing: -5px;
-    }
-
-    h1 span {
-      display: block;
-      color: var(--red);
-      text-shadow: 5px 5px 0 rgba(255,255,255,.85);
-    }
-
-    .hero p {
-      max-width: 450px;
-      margin: 0 0 28px;
-      color: #5e7068;
-      line-height: 1.9;
-      font-weight: 700;
-    }
-
-    .cta {
-      display: inline-flex;
-      align-items: center;
-      gap: 12px;
-      padding: 15px 20px;
-      border: 0;
-      border-radius: 999px;
-      background: var(--ink);
-      color: white;
-      font: inherit;
-      font-weight: 900;
-      box-shadow: 0 12px 24px rgba(37,55,49,.16);
-      cursor: pointer;
-      transition: transform .18s ease;
-    }
-
-    .cta:hover { transform: translateY(-3px); }
-
-    .cta i {
-      width: 28px;
-      height: 28px;
-      display: grid;
-      place-items: center;
-      border-radius: 50%;
-      background: var(--gold);
-      color: var(--ink);
-      font-style: normal;
+        radial-gradient(circle at 20% 15%, rgba(255,255,255,.9) 0 3px, transparent 4px),
+        radial-gradient(circle at 82% 20%, rgba(255,255,255,.7) 0 4px, transparent 5px),
+        linear-gradient(145deg, #edf5f3 0%, #c9ddd9 100%);
+      background-size: 54px 54px, 72px 72px, cover;
+      font-family: "Microsoft JhengHei", sans-serif;
     }
 
     .stage {
       position: relative;
-      height: 500px;
-      perspective: 1000px;
+      width: min(820px, calc(100vw - 32px));
+      height: min(620px, calc(100vh - 32px));
+      display: grid;
+      place-items: center;
+      perspective: 1400px;
     }
 
-    .halo {
+    .stage::before {
+      content: "";
       position: absolute;
-      width: 390px;
-      height: 390px;
-      right: 20px;
-      top: 58px;
-      border: 2px dashed rgba(49,95,77,.20);
+      width: min(570px, 72vw);
+      height: min(290px, 34vw);
+      bottom: 7%;
       border-radius: 50%;
-      transform: rotateX(62deg) rotateZ(-12deg);
+      background: rgba(38,56,74,.18);
+      filter: blur(18px);
+      transform: rotateX(68deg) scaleY(.7);
     }
 
     .card {
       --rx: 0deg;
       --ry: 0deg;
-      position: absolute;
-      width: 310px;
-      height: 390px;
-      right: 64px;
-      top: 42px;
-      overflow: hidden;
-      border: 4px solid var(--ink);
-      border-radius: 46px 46px 38px 38px;
-      background:
-        radial-gradient(circle at 18% 20%, rgba(255,255,255,.95) 0 3px, transparent 4px),
-        radial-gradient(circle at 82% 30%, rgba(255,255,255,.75) 0 4px, transparent 5px),
-        linear-gradient(150deg, #b7d7ca 0%, #eef6f2 100%);
-      background-size: 34px 34px, 48px 48px, cover;
-      box-shadow: 18px 24px 0 rgba(49,95,77,.14), 0 30px 50px rgba(49,95,77,.14);
-      transform: rotateY(var(--ry)) rotateX(var(--rx)) rotate(-3deg);
-      transform-style: preserve-3d;
-      transition: transform .12s ease-out;
-    }
-
-    .card-top {
-      position: absolute;
-      z-index: 3;
-      top: 22px;
-      left: 0;
-      right: 0;
-      text-align: center;
-      font-size: 12px;
-      font-weight: 900;
-      letter-spacing: 4px;
-      color: var(--green);
-    }
-
-    .tree {
-      position: absolute;
+      position: relative;
       z-index: 2;
-      left: 50%;
-      bottom: 54px;
-      width: 220px;
-      height: 250px;
-      transform: translateX(-50%);
-      filter: drop-shadow(8px 10px 0 rgba(37,55,49,.10));
+      width: min(720px, calc(100vw - 48px));
+      aspect-ratio: 680 / 460;
+      border: 8px solid #fffaf0;
+      border-radius: 20px;
+      outline: 4px solid #26384a;
+      background: #fffaf0;
+      box-shadow:
+        18px 22px 0 rgba(38,56,74,.12),
+        30px 38px 55px rgba(38,56,74,.22);
+      transform:
+        rotateX(var(--rx))
+        rotateY(var(--ry))
+        rotateZ(-1deg);
+      transform-style: preserve-3d;
+      transition: transform .12s ease-out, box-shadow .12s ease-out;
+      cursor: grab;
     }
 
-    .tree svg { width: 100%; height: 100%; }
+    .card:active { cursor: grabbing; }
 
-    .gift {
+    .card img {
+      width: 100%;
+      height: 100%;
+      display: block;
+      border-radius: 10px;
+      object-fit: cover;
+      user-select: none;
+      -webkit-user-drag: none;
+      transform: translateZ(18px);
+    }
+
+    .card::before {
+      content: "";
       position: absolute;
       z-index: 4;
-      right: 18px;
-      bottom: 22px;
-      width: 82px;
-      height: 82px;
-      display: grid;
-      place-items: center;
-      border: 3px solid var(--ink);
-      border-radius: 20px;
-      background: var(--red);
-      box-shadow: 7px 8px 0 rgba(37,55,49,.12);
-      font-size: 38px;
-      transform: rotate(7deg);
+      inset: 7px;
+      border: 2px solid rgba(255,255,255,.38);
+      border-radius: 12px;
+      pointer-events: none;
+      transform: translateZ(30px);
     }
 
-    .snowflake {
+    .glow {
       position: absolute;
       z-index: 5;
-      left: 26px;
-      top: 76px;
-      width: 68px;
-      height: 68px;
-      display: grid;
-      place-items: center;
-      border: 3px solid var(--ink);
-      border-radius: 50%;
-      background: var(--cream);
-      box-shadow: 7px 8px 0 rgba(37,55,49,.10);
-      color: #75aeca;
-      font-size: 40px;
-      transform: rotate(-8deg);
-      animation: float 3s ease-in-out infinite;
+      width: 34%;
+      height: 150%;
+      left: -62%;
+      top: -25%;
+      transform: rotate(18deg) translateZ(36px);
+      background: linear-gradient(90deg, transparent, rgba(255,255,255,.24), transparent);
+      pointer-events: none;
+      transition: left .48s ease;
     }
 
-    @keyframes float {
-      0%, 100% { translate: 0 0; }
-      50% { translate: 0 -10px; }
+    .card:hover .glow { left: 128%; }
+
+    .label {
+      position: absolute;
+      z-index: 6;
+      right: 18px;
+      bottom: 18px;
+      padding: 8px 12px;
+      border: 2px solid #26384a;
+      border-radius: 999px;
+      background: rgba(255,250,240,.92);
+      color: #26384a;
+      font-size: 12px;
+      font-weight: 900;
+      box-shadow: 4px 5px 0 rgba(38,56,74,.12);
+      transform: translateZ(42px);
+      pointer-events: none;
     }
 
-    .ticker {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 14px;
-    }
-
-    .mini-card {
-      min-height: 116px;
-      display: flex;
-      align-items: center;
-      gap: 16px;
-      padding: 18px;
-      border: 3px solid rgba(37,55,49,.85);
-      border-radius: 28px;
-      background: rgba(255,250,241,.86);
-      box-shadow: 8px 10px 0 rgba(37,55,49,.07);
-    }
-
-    .mini-icon {
-      width: 64px;
-      height: 64px;
-      flex: 0 0 auto;
-      display: grid;
-      place-items: center;
-      border-radius: 20px;
-      background: var(--gold);
-      font-size: 30px;
-    }
-
-    .mini-card:nth-child(2) .mini-icon { background: #bad5c9; }
-    .mini-card:nth-child(3) .mini-icon { background: #edafb3; }
-    .mini-card strong { display: block; margin-bottom: 4px; }
-    .mini-card span { font-size: 13px; color: #718079; }
-
-    @media (max-width: 820px) {
-      .shell { width: min(680px, calc(100% - 28px)); }
-      .nav-links { display: none; }
-      .hero { grid-template-columns: 1fr; text-align: center; }
-      h1 { margin-inline: auto; }
-      .hero p { margin-inline: auto; }
-      .eyebrow { justify-content: center; }
-      .stage { height: 480px; }
-      .card { left: 50%; right: auto; transform: translateX(-50%) rotateY(var(--ry)) rotateX(var(--rx)) rotate(-3deg); }
-      .halo { left: 50%; right: auto; translate: -50% 0; }
-      .ticker { grid-template-columns: 1fr; }
-    }
-
-    @media (max-width: 480px) {
-      .stage { height: 430px; }
-      .card { width: 278px; height: 350px; top: 45px; }
-      .halo { width: 320px; height: 320px; }
-      h1 { font-size: 54px; letter-spacing: -3px; }
+    @media (max-width: 560px) {
+      .stage { height: 360px; }
+      .card {
+        width: calc(100vw - 38px);
+        border-width: 5px;
+        outline-width: 3px;
+      }
+      .label { display: none; }
     }
   </style>
 </head>
 <body>
-  <main class="shell">
-    <nav>
-      <div class="brand">
-        <div class="brand-mark">✦</div>
-        <span>聖誕小屋</span>
-      </div>
-      <div class="nav-links">
-        <a class="active" href="#">主頁</a>
-        <a href="#card">卡片</a>
-        <a href="#celebrate">祝福</a>
-      </div>
-    </nav>
-
-    <section class="hero" id="card">
-      <div>
-        <div class="eyebrow">WINTER GREETING</div>
-        <h1>聖誕節
-          <span>快樂！</span>
-        </h1>
-        <p>願這個冬天充滿溫暖燈光、美好相遇，以及每一份值得珍藏的小心意。</p>
-        <button class="cta" type="button">送出祝福 <i>→</i></button>
-      </div>
-
-      <div class="stage" aria-label="聖誕節立體卡片">
-        <div class="halo"></div>
-        <div class="snowflake">❄</div>
-        <div class="card" id="christmasCard">
-          <div class="card-top">MERRY CHRISTMAS</div>
-          <div class="tree">
-            <svg viewBox="0 0 220 250" role="img" aria-label="聖誕樹">
-              <path d="M110 18 L118 30 L131 31 L121 40 L124 53 L110 46 L96 53 L99 40 L89 31 L102 30 Z"
-                    fill="#f2c76f" stroke="#253731" stroke-width="5" stroke-linejoin="round"/>
-              <path d="M110 38 L67 107 L92 107 L51 155 L78 155 L34 207 L186 207 L142 155 L169 155 L128 107 L153 107 Z"
-                    fill="#315f4d" stroke="#253731" stroke-width="6" stroke-linejoin="round"/>
-              <path d="M34 207 H186 V224 H34 Z" fill="#a76b4d" stroke="#253731" stroke-width="6"/>
-              <path d="M67 107 H153" stroke="#dcebe5" stroke-width="8" stroke-linecap="round"/>
-              <path d="M51 155 H169" stroke="#dcebe5" stroke-width="8" stroke-linecap="round"/>
-              <circle cx="92" cy="123" r="8" fill="#c83d46" stroke="#253731" stroke-width="4"/>
-              <circle cx="132" cy="137" r="8" fill="#f2c76f" stroke="#253731" stroke-width="4"/>
-              <circle cx="80" cy="174" r="8" fill="#f2c76f" stroke="#253731" stroke-width="4"/>
-              <circle cx="144" cy="177" r="8" fill="#c83d46" stroke="#253731" stroke-width="4"/>
-              <circle cx="111" cy="160" r="8" fill="#fffaf1" stroke="#253731" stroke-width="4"/>
-              <circle cx="110" cy="90" r="7" fill="#c83d46" stroke="#253731" stroke-width="4"/>
-            </svg>
-          </div>
-          <div class="gift">🎁</div>
-        </div>
-      </div>
-    </section>
-
-    <section class="ticker" id="celebrate">
-      <div class="mini-card">
-        <div class="mini-icon">🎄</div>
-        <div><strong>節日倒數</strong><span>一起迎接聖誕</span></div>
-      </div>
-      <div class="mini-card">
-        <div class="mini-icon">❄️</div>
-        <div><strong>冬日天氣</strong><span>清新又溫暖</span></div>
-      </div>
-      <div class="mini-card">
-        <div class="mini-icon">🎁</div>
-        <div><strong>交換禮物</strong><span>準備驚喜好禮</span></div>
-      </div>
-    </section>
+  <main class="stage">
+    <article class="card" id="card" aria-label="聖誕祝福圖片立體卡片">
+      <img src="./assets/christmas-card.png" alt="藍色聖誕雪景與可愛禮物插畫">
+      <div class="glow"></div>
+      <div class="label">3D CARD</div>
+    </article>
   </main>
 
   <script>
-    const card = document.getElementById("christmasCard");
     const stage = document.querySelector(".stage");
+    const card = document.getElementById("card");
 
     stage.addEventListener("pointermove", (event) => {
-      if (window.innerWidth < 820) return;
+      if (event.pointerType === "touch") return;
       const rect = stage.getBoundingClientRect();
       const x = (event.clientX - rect.left) / rect.width - 0.5;
       const y = (event.clientY - rect.top) / rect.height - 0.5;
-      card.style.setProperty("--ry", `${x * 18}deg`);
-      card.style.setProperty("--rx", `${y * -14}deg`);
+      card.style.setProperty("--ry", `${x * 14}deg`);
+      card.style.setProperty("--rx", `${y * -12}deg`);
     });
 
     stage.addEventListener("pointerleave", () => {
       card.style.setProperty("--ry", "0deg");
       card.style.setProperty("--rx", "0deg");
+    });
+
+    stage.addEventListener("pointerdown", (event) => {
+      if (event.pointerType === "touch") {
+        card.setAttribute("data-touch", "true");
+      }
     });
   </script>
 </body>
